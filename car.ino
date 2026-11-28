@@ -1,6 +1,6 @@
 /* Fill-in information from Blynk Device Info here */
 // กรอกตามของเราเลย ใน Devices --> Developers Tools (สี่เหลี่ยมค้อน ประเเจ เล็กๆ) -->  Firmwares Info (เลื่อนลงมา) 
-#define BLYNK_TEMPLATE_ID "7"
+#define BLYNK_TEMPLATE_ID ""
 #define BLYNK_TEMPLATE_NAME ""
 #define BLYNK_AUTH_TOKEN ""
 
