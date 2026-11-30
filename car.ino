@@ -12,15 +12,18 @@
 
 // กําหนดขา Motor ที่ใช้ 
 // เราเปลี่ยนตามที่ Hardware สอนเถอะ 
-const int leftReverse  = 14; 
-const int leftForward  = 27; 
-const int rightForward = 26; 
-const int rightReverse = 25; 
+const int leftReverse  = 25; 
+const int leftForward  = 26; 
+const int rightForward = 27; 
+const int rightReverse = 14; 
+// IN1 IN2 IN3 IN4 คือ pin ที่กําหนดทิศทางในการจ่ายไฟของ L298 ซึ่งคือตัวเเปร 4 ตัวด้านบน :D
+const int EN_left = 32; // ENA เเละ ENB ใน L298 มีหน้าที่เป็นตัวรับสัญญาณ PWM กําลังมอเตอร์เพื่อควบคุมตามที่เราปรับ
+const int EN_right = 33;
 int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
 // const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
 // Hotspot ของเรา
-char ssid[] = "";
-char pass[] = "";
+char ssid[] = "eltties";
+char pass[] = "17mar2010";
 
 
 // This function is called every time the Virtual Pin 2 state changes
@@ -30,17 +33,21 @@ BLYNK_WRITE(V2) // LEFT MO FO (ล้อซ้ายหมุนไปข้า�
     int value = param.asInt();
     if (value == 0) 
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right, 0);
+        analogWrite(EN_left, 0);
+        
     }
     if (value == 1)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, analogPower);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 1);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_left,analogPower);
     }
 }
 
@@ -50,17 +57,20 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
     int value = param.asInt();
     if (value == 0)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right, 0);
+        analogWrite(EN_left, 0);
     }
     if (value == 1)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, analogPower); // แก้จาก rightReverse เป็น rightForward
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 1); 
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right,analogPower);
     }
 }
 
@@ -70,17 +80,21 @@ BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
     int value = param.asInt();
     if (value == 0)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right, 0);
+        analogWrite(EN_left, 0);
     }
     if (value == 1)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, analogPower); 
-        analogWrite(rightForward, analogPower);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 1); 
+        digitalWrite(rightForward, 1);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right,analogPower);
+        analogWrite(EN_left,analogPower);
     }
 }
 // เมื่อสถานะของปุ่ม V3 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
@@ -89,21 +103,28 @@ BLYNK_WRITE(V3) // BOTH MO RE (ถอยหลังทั้ง 2 ล้อ)
     int value = param.asInt();
     if (value == 0)
     {
-        analogWrite(leftReverse, 0);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, 0);
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right, 0);
+        analogWrite(EN_left, 0);
     }
     if (value == 1)
     {
-        analogWrite(leftReverse, analogPower);
-        analogWrite(leftForward, 0);
-        analogWrite(rightForward, 0);
-        analogWrite(rightReverse, analogPower);
+        digitalWrite(leftReverse, 1);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 1);
+        analogWrite(EN_right,analogPower);
+        analogWrite(EN_left,analogPower);
     }
 }
+
 // เมื่อค่าของ V4 ใน Blynk เปลี่ยนจะทํางานตามโค้ดข้างใน 
 BLYNK_WRITE(V4){
+    // **กําลังที่ปรับจะนําไปใช้ก็ค่อเมื่อมอเตอร์หยุดเเล้วเท่านั้น**
+    // เพราะไม่ได้เช็คว่ามอเตอร์ติดอยู่ไหม ถ้ามอเคอร์ติดอยู่จะใช้ power ค่าก่อนหน้า
     int power = param.asInt();
     // รับค่าเป็นจํานวนเต็มจาก 0-100 
     analogPower = map(power, 0, 100, 0, 255);
@@ -115,6 +136,8 @@ BLYNK_WRITE(V4){
 // ส่วนนี้จะเป็นส่วนที่จะรันครั้งเดียวตอนทํางาน
 void setup()
 {
+    pinMode(EN_left, OUTPUT);
+    pinMode(EN_right, OUTPUT);
     pinMode(leftReverse, OUTPUT);
     pinMode(leftForward, OUTPUT);
     pinMode(rightForward, OUTPUT);
