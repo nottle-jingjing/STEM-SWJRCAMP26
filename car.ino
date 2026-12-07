@@ -1,5 +1,6 @@
 /* Fill-in information from Blynk Device Info here */
 // กรอกตามของเราเลย ใน Devices --> Developers Tools (สี่เหลี่ยมค้อน ประเเจ เล็กๆ) -->  Firmwares Info (เลื่อนลงมา) 
+// TO DO 1 กรอกข้อมูลจาก Blynk
 #define BLYNK_TEMPLATE_ID ""
 #define BLYNK_TEMPLATE_NAME ""
 #define BLYNK_AUTH_TOKEN ""
@@ -12,43 +13,31 @@
 
 // กําหนดขา Motor ที่ใช้ 
 // เราเปลี่ยนตามที่ Hardware สอนเถอะ 
-const int leftReverse  = 25; 
-const int leftForward  = 26; 
-const int rightForward = 27; 
-const int rightReverse = 14; 
+const int leftReverse  = 14; 
+const int leftForward  = 27; 
+const int rightForward = 26; 
+const int rightReverse = 13; 
 // IN1 IN2 IN3 IN4 คือ pin ที่กําหนดทิศทางในการจ่ายไฟของ L298 ซึ่งคือตัวเเปร 4 ตัวด้านบน :D
 const int EN_left = 32; // ENA เเละ ENB ใน L298 มีหน้าที่เป็นตัวรับสัญญาณ PWM กําลังมอเตอร์เพื่อควบคุมตามที่เราปรับ
 const int EN_right = 33;
 int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
 // const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
+
+
 // Hotspot ของเรา
-char ssid[] = "eltties";
-char pass[] = "17mar2010";
+//TO DO 1 เลือกฮอตสปอทใครก็ได้ในกลุ่มเรามา 1 คน:
+char ssid[] = "";
+char pass[] = "";
 
 
 // This function is called every time the Virtual Pin 2 state changes
 // เมื่อสถานะของปุ่ม V2 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
 BLYNK_WRITE(V2) // LEFT MO FO (ล้อซ้ายหมุนไปข้างหน้า -> รถเลี้ยวขวา)
 {
-    int value = param.asInt();
-    if (value == 0) 
-    {
-        digitalWrite(leftReverse, 0);
-        digitalWrite(leftForward, 0);
-        digitalWrite(rightForward, 0);
-        digitalWrite(rightReverse, 0);
-        analogWrite(EN_right, 0);
-        analogWrite(EN_left, 0);
-        
-    }
-    if (value == 1)
-    {
-        digitalWrite(leftReverse, 0);
-        digitalWrite(leftForward, 1);
-        digitalWrite(rightForward, 0);
-        digitalWrite(rightReverse, 0);
-        analogWrite(EN_left,analogPower);
-    }
+    //TO DO 2:
+    // สั้งจ่ายไฟให้ล้อซ้ายเดินหน้าเพื่อให้รถเลี้ยวขวา (*เมื่อกดปุ่ม*)
+    // ** จ่ายสัญญาณ digital เพื่อควบคุมทิศทาง
+    // ** จ่ายสัญญาณ analog เพื่อควบคุมความเร็ว 
 }
 
 // เมื่อสถานะของปุ่ม V1 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
@@ -71,6 +60,7 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
         digitalWrite(rightForward, 1); 
         digitalWrite(rightReverse, 0);
         analogWrite(EN_right,analogPower);
+        analogWrite(EN_left,0);
     }
 }
 
@@ -100,25 +90,10 @@ BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
 // เมื่อสถานะของปุ่ม V3 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
 BLYNK_WRITE(V3) // BOTH MO RE (ถอยหลังทั้ง 2 ล้อ)
 {
-    int value = param.asInt();
-    if (value == 0)
-    {
-        digitalWrite(leftReverse, 0);
-        digitalWrite(leftForward, 0);
-        digitalWrite(rightForward, 0);
-        digitalWrite(rightReverse, 0);
-        analogWrite(EN_right, 0);
-        analogWrite(EN_left, 0);
-    }
-    if (value == 1)
-    {
-        digitalWrite(leftReverse, 1);
-        digitalWrite(leftForward, 0);
-        digitalWrite(rightForward, 0);
-        digitalWrite(rightReverse, 1);
-        analogWrite(EN_right,analogPower);
-        analogWrite(EN_left,analogPower);
-    }
+    //TO DO 3:
+    //  สั้งจ่ายไฟให้ล้อทั้งสองถอยหลังเพื่อให้รถถอยหลัง (**เมื่อกดปุ่ม**)
+    // ** จ่ายสัญญาณ digital เพื่อควบคุมทิศทาง
+    // ** จ่ายสัญญาณ analog เพื่อควบคุมความเร็ว 
 }
 
 // เมื่อค่าของ V4 ใน Blynk เปลี่ยนจะทํางานตามโค้ดข้างใน 
@@ -136,19 +111,17 @@ BLYNK_WRITE(V4){
 // ส่วนนี้จะเป็นส่วนที่จะรันครั้งเดียวตอนทํางาน
 void setup()
 {
-    pinMode(EN_left, OUTPUT);
-    pinMode(EN_right, OUTPUT);
-    pinMode(leftReverse, OUTPUT);
-    pinMode(leftForward, OUTPUT);
-    pinMode(rightForward, OUTPUT);
-    pinMode(rightReverse, OUTPUT);
+    //TO DO 4:
     // กําหนดประเภทขา โดยมอเตอร์คือ OUTPUT หรือเป็นตัวที่ esp ต้องส่งสัญญาณควบคุม
-    Serial.begin(115200);
-    // เริ่มการสื่อสารกับ Serial Monitor ที่ 115200 baud 
+
+
+    //TO DO 5:
+    // เริ่มการสื่อสารกับ Serial Monitor ที่ 115200 baud
     // เปิดได้ที่ตรงเเว่นขยายด้านขวา ไว้เช็คว่ามีข้อความอะไรขึ้นไหม เหมาะกับการเเก้บัคหรือหาจุดผิดในโปรเเกรม
 
-    WiFi.begin(ssid, pass);
+    //TO DO 6:
     // ทําการเชื่อมต่อเข้ากับ WiFi ของเรา
+
     while(!WiFi.isConnected()){
         // ถ้ายังเชื่อมต่อไม่ได้ให้เเสดงผล "..." ลง Serial monitor ทุกๆ 2 วิ 
         Serial.print("...");
@@ -157,7 +130,8 @@ void setup()
     Serial.println("WiFi Connected!");
     // ถ้าเชื่อมต่อเสร็จสิ้นจะขึ้นข้อความข้างบนใน Serial Monitor 
     Blynk.config(BLYNK_AUTH_TOKEN); //ตั้งค่าให้ Blynk ใช้ token ของเรา
-    Blynk.connect(); // เชื่อมกับ Blynk
+    //TO DO 7:
+    //เชื่อมกับ Blynk
     Serial.println("Blynk connected");
 }
 
