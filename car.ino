@@ -52,6 +52,7 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
         digitalWrite(rightReverse, 0);
         analogWrite(EN_right, 0);
         analogWrite(EN_left, 0);
+        //หยุดรถ
     }
     if (value == 1)
     {
@@ -61,6 +62,8 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
         digitalWrite(rightReverse, 0);
         analogWrite(EN_right,analogPower);
         analogWrite(EN_left,0);
+        // จ่ายสัญญาณ digital ไปที่ขา rightForward เพื่อให้ล้อฝั่งขวาเดิน
+        // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อฝั่งขวา
     }
 }
 
@@ -85,6 +88,8 @@ BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
         digitalWrite(rightReverse, 0);
         analogWrite(EN_right,analogPower);
         analogWrite(EN_left,analogPower);
+        // จ่ายสัญญาณ digital ไปที่ขา rightForward,leftForward เพื่อให้ล้อเดินหน้า
+        // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อทั้งสองฝั่ง
     }
 }
 // เมื่อสถานะของปุ่ม V3 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
@@ -105,7 +110,7 @@ BLYNK_WRITE(V4){
     analogPower = map(power, 0, 100, 0, 255);
     // map(ตัวเเปร,min1,max1,min2,max2); 
     // คือคําสั่งที่ใช้เปลี่ยนค่าของตัวเเปรจากช่วง [min1,max1] ไปอยู่ในช่วง [min2,max2]
-    // ในที่นี้คือจากกําลังมอเตอร์ 0 - 100 เปลี่ยนเป็น 0 - 255 ให้ตรงกับ Resolution ของ analogWrite();
+    // ในที่นี้คือจากกําลังมอเตอร์ 0 - 100 เปลี่ยนเป็น 0 - 255 ให้ตรงกับค่าที่ตํ่าสุด-สูงสุดของ analogWrite();
 }
 
 // ส่วนนี้จะเป็นส่วนที่จะรันครั้งเดียวตอนทํางาน
