@@ -13,13 +13,17 @@
 
 // กําหนดขา Motor ที่ใช้ 
 // เราเปลี่ยนตามที่ Hardware สอนเถอะ 
-const int leftReverse  = 14; 
-const int leftForward  = 27; 
-const int rightForward = 26; 
-const int rightReverse = 13; 
+// กําหนดขา Motor ที่ใช้ 
+// เราเปลี่ยนตามที่ Hardware สอนเถอะ  ปล. อาจจะต้องเปลี่ยน pin ถ้ามอเตอร์หมุนไม่ตรง
+const int rightForward = 19; //IN1
+const int rightReverse = 18; //IN2
+const int leftForward  = 27; //IN3
+const int leftReverse  = 14; //IN4 
 // IN1 IN2 IN3 IN4 คือ pin ที่กําหนดทิศทางในการจ่ายไฟของ L298 ซึ่งคือตัวเเปร 4 ตัวด้านบน :D
 const int EN_left = 32; // ENA เเละ ENB ใน L298 มีหน้าที่เป็นตัวรับสัญญาณ PWM กําลังมอเตอร์เพื่อควบคุมตามที่เราปรับ
 const int EN_right = 33;
+int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
+// const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
 int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
 // const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
 
