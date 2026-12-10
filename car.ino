@@ -123,9 +123,10 @@ void setup()
     //TO DO 4:
     // กําหนดประเภทขา leftReverse leftForward rightReverse rightForward EN_left EN_right 
     // ให้เป็น OUTPUT หรือเป็นตัวที่ esp ต้องส่งสัญญาณควบคุม  ให้หมด 
-    
 
 
+    WiFi.mode(WIFI_STA); //ตั้งใช้เชื่อมกับ Hotspot ที่่เคยเชื่อม
+    WiFi.setSleep(false); //ห้ามให้ WiFi Sleep พร้อมรับสัญญาณตลอดเวลา
     //TO DO 5:
     // เริ่มการสื่อสารกับ Serial Monitor ที่ 115200 baud
     // เปิดได้ที่ตรงเเว่นขยายด้านขวา ไว้เช็คว่ามีข้อความอะไรขึ้นไหม เหมาะกับการเเก้บัคหรือหาจุดผิดในโปรเเกรม
