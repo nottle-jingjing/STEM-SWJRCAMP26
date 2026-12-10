@@ -117,7 +117,9 @@ BLYNK_WRITE(V4){
 void setup()
 {
     //TO DO 4:
-    // กําหนดประเภทขา โดยมอเตอร์คือ OUTPUT หรือเป็นตัวที่ esp ต้องส่งสัญญาณควบคุม
+    // กําหนดประเภทขา leftReverse leftForward rightReverse rightForward EN_left EN_right 
+    // ให้เป็น OUTPUT หรือเป็นตัวที่ esp ต้องส่งสัญญาณควบคุม  ให้หมด 
+    
 
 
     //TO DO 5:
