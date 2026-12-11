@@ -33,15 +33,30 @@ int analogPower  = 255; // ตั้งค่าเริ่มต้นไว�
 char ssid[] = "";
 char pass[] = "";
 
-
-// This function is called every time the Virtual Pin 2 state changes
-// เมื่อสถานะของปุ่ม V2 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
-BLYNK_WRITE(V2) // LEFT MO FO (ล้อซ้ายหมุนไปข้างหน้า -> รถเลี้ยวขวา)
+// เมื่อสถานะของปุ่ม V0 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
+BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
 {
-    //TO DO 2:
-    // สั้งจ่ายไฟให้ล้อซ้ายเดินหน้าเพื่อให้รถเลี้ยวขวา (*เมื่อกดปุ่ม*)
-    // ** จ่ายสัญญาณ digital เพื่อควบคุมทิศทาง
-    // ** จ่ายสัญญาณ analog เพื่อควบคุมความเร็ว 
+    int value = param.asInt();
+    if (value == 0)
+    {
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 0);
+        digitalWrite(rightForward, 0);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right, 0);
+        analogWrite(EN_left, 0);
+    }
+    if (value == 1)
+    {
+        digitalWrite(leftReverse, 0);
+        digitalWrite(leftForward, 1); 
+        digitalWrite(rightForward, 1);
+        digitalWrite(rightReverse, 0);
+        analogWrite(EN_right,analogPower);
+        analogWrite(EN_left,analogPower);
+        // จ่ายสัญญาณ digital ไปที่ขา rightForward,leftForward เพื่อให้ล้อเดินหน้า
+        // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อทั้งสองฝั่ง
+    }
 }
 
 // เมื่อสถานะของปุ่ม V1 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
@@ -71,31 +86,17 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
     }
 }
 
-// เมื่อสถานะของปุ่ม V0 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
-BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
+// This function is called every time the Virtual Pin 2 state changes
+// เมื่อสถานะของปุ่ม V2 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
+BLYNK_WRITE(V2) // LEFT MO FO (ล้อซ้ายหมุนไปข้างหน้า -> รถเลี้ยวขวา)
 {
-    int value = param.asInt();
-    if (value == 0)
-    {
-        digitalWrite(leftReverse, 0);
-        digitalWrite(leftForward, 0);
-        digitalWrite(rightForward, 0);
-        digitalWrite(rightReverse, 0);
-        analogWrite(EN_right, 0);
-        analogWrite(EN_left, 0);
-    }
-    if (value == 1)
-    {
-        digitalWrite(leftReverse, 0);
-        digitalWrite(leftForward, 1); 
-        digitalWrite(rightForward, 1);
-        digitalWrite(rightReverse, 0);
-        analogWrite(EN_right,analogPower);
-        analogWrite(EN_left,analogPower);
-        // จ่ายสัญญาณ digital ไปที่ขา rightForward,leftForward เพื่อให้ล้อเดินหน้า
-        // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อทั้งสองฝั่ง
-    }
+    //TO DO 2:
+    // สั้งจ่ายไฟให้ล้อซ้ายเดินหน้าเพื่อให้รถเลี้ยวขวา (*เมื่อกดปุ่ม*)
+    // ** จ่ายสัญญาณ digital เพื่อควบคุมทิศทาง
+    // ** จ่ายสัญญาณ analog เพื่อควบคุมความเร็ว 
 }
+
+
 // เมื่อสถานะของปุ่ม V3 ใน Blynk เปลี่ยน (กด) จะทํางานตามโค้ดข้างใน 
 BLYNK_WRITE(V3) // BOTH MO RE (ถอยหลังทั้ง 2 ล้อ)
 {
@@ -107,14 +108,28 @@ BLYNK_WRITE(V3) // BOTH MO RE (ถอยหลังทั้ง 2 ล้อ)
 
 // เมื่อค่าของ V4 ใน Blynk เปลี่ยนจะทํางานตามโค้ดข้างใน 
 BLYNK_WRITE(V4){
+    //ฝั่งซ้าย
     // **กําลังที่ปรับจะนําไปใช้ก็ค่อเมื่อมอเตอร์หยุดเเล้วเท่านั้น**
     // เพราะไม่ได้เช็คว่ามอเตอร์ติดอยู่ไหม ถ้ามอเคอร์ติดอยู่จะใช้ power ค่าก่อนหน้า
-    int power = param.asInt();
+    int powerLeft = param.asInt();
     // รับค่าเป็นจํานวนเต็มจาก 0-100 
-    analogPower = map(power, 0, 100, 0, 255);
+    analogPowerLeft = map(powerLeft, 0, 100, 0, 255);
     // map(ตัวเเปร,min1,max1,min2,max2); 
     // คือคําสั่งที่ใช้เปลี่ยนค่าของตัวเเปรจากช่วง [min1,max1] ไปอยู่ในช่วง [min2,max2]
-    // ในที่นี้คือจากกําลังมอเตอร์ 0 - 100 เปลี่ยนเป็น 0 - 255 ให้ตรงกับค่าที่ตํ่าสุด-สูงสุดของ analogWrite();
+    // ในที่นี้คือจากกําลังมอเตอร์ 0 - 100 เปลี่ยนเป็น 0 - 255 ให้ตรงกับ Resolution ของ analogWrite();
+}
+
+// เมื่อค่าของ V5 ใน Blynk เปลี่ยนจะทํางานตามโค้ดข้างใน 
+BLYNK_WRITE(V5){
+    //ฝั่งขวา
+    // **กําลังที่ปรับจะนําไปใช้ก็ค่อเมื่อมอเตอร์หยุดเเล้วเท่านั้น**
+    // เพราะไม่ได้เช็คว่ามอเตอร์ติดอยู่ไหม ถ้ามอเคอร์ติดอยู่จะใช้ power ค่าก่อนหน้า
+    int powerRight = param.asInt();
+    // รับค่าเป็นจํานวนเต็มจาก 0-100 
+    analogPowerRight = map(powerRight, 0, 100, 0, 255);
+    // map(ตัวเเปร,min1,max1,min2,max2); 
+    // คือคําสั่งที่ใช้เปลี่ยนค่าของตัวเเปรจากช่วง [min1,max1] ไปอยู่ในช่วง [min2,max2]
+    // ในที่นี้คือจากกําลังมอเตอร์ 0 - 100 เปลี่ยนเป็น 0 - 255 ให้ตรงกับ Resolution ของ analogWrite();
 }
 
 // ส่วนนี้จะเป็นส่วนที่จะรันครั้งเดียวตอนทํางาน
