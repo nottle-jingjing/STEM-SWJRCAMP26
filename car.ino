@@ -22,9 +22,9 @@ const int leftReverse  = 14; //IN4
 // IN1 IN2 IN3 IN4 คือ pin ที่กําหนดทิศทางในการจ่ายไฟของ L298 ซึ่งคือตัวเเปร 4 ตัวด้านบน :D
 const int EN_left = 32; // ENA เเละ ENB ใน L298 มีหน้าที่เป็นตัวรับสัญญาณ PWM กําลังมอเตอร์เพื่อควบคุมตามที่เราปรับ
 const int EN_right = 33;
-int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
+int analogPowerLeft  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
 // const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
-int analogPower  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
+int analogPowerRight  = 255; // ตั้งค่าเริ่มต้นไว้ที่ 255 เผื่อยังไม่ได้เลื่อน Slider V4
 // const = constant = ค่าคงที่ เป็นการบอกว่าตัวเเปรนี้เป็นค่าคงที่เเละเปลี่ยนไม่ได้
 
 
@@ -52,8 +52,8 @@ BLYNK_WRITE(V0) // BOTH MO FO (เดินหน้าทั้ง 2 ล้อ)
         digitalWrite(leftForward, 1); 
         digitalWrite(rightForward, 1);
         digitalWrite(rightReverse, 0);
-        analogWrite(EN_right,analogPower);
-        analogWrite(EN_left,analogPower);
+        analogWrite(EN_right,analogPowerRight);
+        analogWrite(EN_left,analogPowerLeft);
         // จ่ายสัญญาณ digital ไปที่ขา rightForward,leftForward เพื่อให้ล้อเดินหน้า
         // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อทั้งสองฝั่ง
     }
@@ -79,7 +79,7 @@ BLYNK_WRITE(V1) // RIGHT MO FO (ล้อขวาหมุนไปข้าง
         digitalWrite(leftForward, 0);
         digitalWrite(rightForward, 1); 
         digitalWrite(rightReverse, 0);
-        analogWrite(EN_right,analogPower);
+        analogWrite(EN_right,analogPowerRight);
         analogWrite(EN_left,0);
         // จ่ายสัญญาณ digital ไปที่ขา rightForward เพื่อให้ล้อฝั่งขวาเดิน
         // จ่ายสัญญาณ analog ด้วยกําลังที่ต้องการเพื่อควบคุมล้อฝั่งขวา
